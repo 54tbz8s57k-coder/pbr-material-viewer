@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Explore 49 measured physically based materials in a 3D studio preview.">
+  <title>Measured Materials</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+  <link rel="preload" href="./data/manifest.json" as="fetch" crossorigin>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Measured Materials</h1>
+    <p>Tice Ledbetter</p>
+  </header>
+  <main class="workspace">
+    <aside class="library" aria-labelledby="library-title">
+      <div class="library-header">
+        <div class="panel-heading">
+          <h2 class="label" id="library-title">Materials</h2>
+          <span id="material-count"></span>
+        </div>
+        <label class="sr-only" for="search">Search materials</label>
+        <input id="search" type="search" placeholder="Search materials…" autocomplete="off">
+      </div>
+      <nav id="material-list" aria-label="Material library"></nav>
+    </aside>
+
+    <section class="viewer" aria-labelledby="preview-title">
+      <div class="viewer-heading">
+        <h2 class="label" id="preview-title">3D preview</h2>
+        <label class="object-control">
+          <span class="sr-only">Preview object</span>
+          <select id="preview-object">
+            <option value="sphere">Sphere</option>
+            <option value="knot">Torus knot</option>
+            <option value="cube">Rounded cube</option>
+          </select>
+        </label>
+      </div>
+      <div id="viewport">
+        <p id="preview-status" role="status">Loading the 3D viewer…</p>
+        <noscript><p class="preview-message">Enable JavaScript to use the 3D viewer.</p></noscript>
+      </div>
+      <div class="controls" aria-label="Preview controls">
+        <div class="control-range">
+          <label class="label" for="rotation">Light angle</label>
+          <output id="rotation-value" for="rotation">0°</output>
+          <input id="rotation" type="range" min="0" max="360" value="0">
+        </div>
+        <div class="control-range">
+          <label class="label" for="exposure">Exposure</label>
+          <output id="exposure-value" for="exposure">0 EV</output>
+          <input id="exposure" type="range" min="-2" max="2" step="0.1" value="-0.6">
+        </div>
+        <div class="control-toggles">
+          <label><input type="checkbox" id="background" checked> Background</label>
+          <label><input type="checkbox" id="auto-rotate"> Auto-rotate</label>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-label="Material details">
+      <details id="inspector">
+        <summary class="label">Material details</summary>
+        <div id="material-details"></div>
+      </details>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <a href="https://creativecommons.org/licenses/by/4.0/">Material data · CC BY 4.0</a>
+  </footer>
+  <script type="module">
+    import('./app.js').catch((error) => {
+      console.error(error);
+      document.getElementById('preview-status').textContent =
+        'The viewer could not start. Check your connection and reload this page.';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1898 @@
+[
+  {
+    "id": "acrylic_pmma",
+    "name": "Acrylic (PMMA), clear",
+    "category": "dielectric",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.490618,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "attenuationDistance": 0.01,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "PMMA_Sultanova: N. Sultanova, S. Kasarova, I. Nikolov. Dispersion properties of optical polymers. Acta Physica Polonica A 116, 585-587 (2009) (fit of the experimental data with the Sellmeier dispersion formula: Mikhail Polyanski",
+        "urls": [
+          "http://przyrbwn.icm.edu.pl/APP/ABSTR/116/a116-4-42.html"
+        ]
+      }
+    ],
+    "limitations": [
+      "source gives no extinction coefficient k: bulk absorption assumed zero (transmission_color = 1).",
+      "Mitsuba 3 dielectric takes a scalar IOR: spectral dispersion is lost in the Mitsuba export."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [1.0, 1.0, 1.0] is not represented",
+      "transmission_depth = 0.01 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "aluminium",
+    "name": "Aluminium (Al), polished bulk",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.9071,
+        0.9159,
+        0.9218
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Al_Rakic: A. D. Rakić. Algorithm for the determination of intrinsic optical constants of metal films: application to aluminum. Appl. Opt. 34, 4755-4767 (1995)",
+        "urls": [
+          "https://doi.org/10.1364/AO.34.004755"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.88174, 0.90733, 0.93189] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "apple",
+    "name": "Apple flesh",
+    "category": "subsurface",
+    "parameters": {
+      "base_color": [
+        0.86287,
+        0.85736,
+        0.55366
+      ],
+      "ior": 1.3,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Jensen, Marschner, Levoy & Hanrahan 2001, SIGGRAPH, Fig. 5(b) p. 5: Apple",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "Jensen 2001 gives reduced coefficients only: modelled as isotropic (g = 0) with sigma_s'.",
+      "specular_roughness 0 (smooth interface): the scattering measurement does not give surface roughness."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [0.8792, 0.84232, 1.0] is not represented",
+      "subsurface_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "asphalt",
+    "name": "Asphalt",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.05767,
+        0.05364,
+        0.0478
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Meerdink et al. 2019, ECOSTRESS spectral library v1.0, Remote Sens. Environ. 230, 111196: manmade.road.pavingasphalt.solid.all.0674uuuasp.jhu.becknic.spectrum.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0230 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "brass",
+    "name": "Brass (Cu70Zn30), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.90967,
+        0.77735,
+        0.4237
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Brass_Querry: M. R. Querry. Optical constants, Contractor Report CRDC-CR-85034 (1985)",
+        "urls": [
+          "https://apps.dtic.mil/sti/citations/ADA158623"
+        ]
+      }
+    ],
+    "limitations": [
+      "best-fit F82 tint [0.9429, 0.9713, 1.0396] outside [0,1]; clipped (OpenPBR specular_color range).",
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.94288, 0.97127, 1.0] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "chromium",
+    "name": "Chromium (Cr), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.55094,
+        0.55575,
+        0.55285
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Cr_Johnson: P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.9.5056"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.74607, 0.75298, 0.81299] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "cobalt",
+    "name": "Cobalt (Co), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.68329,
+        0.65563,
+        0.61554
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Co_Johnson: P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.9.5056"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.79801, 0.81658, 0.85325] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "concrete",
+    "name": "Concrete",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.29389,
+        0.23093,
+        0.16156
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Meerdink et al. 2019, ECOSTRESS spectral library v1.0, Remote Sens. Environ. 230, 111196: manmade.concrete.constructionconcrete.solid.all.0598uuucnc.jhu.becknic.spectrum.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0230 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "copper",
+    "name": "Copper (Cu), polished bulk",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.94206,
+        0.63186,
+        0.52133
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Cu_Johnson: P. B. Johnson and R. W. Christy. Optical constants of the noble metals. Phys. Rev. B 6, 4370-4379 (1972)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.6.4370"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.96849, 0.94223, 0.94711] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "crown_glass_bk7",
+    "name": "Crown glass, SCHOTT N-BK7",
+    "category": "dielectric",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.5168,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        0.997721,
+        0.998193,
+        0.99697
+      ],
+      "attenuationDistance": 0.01,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "BK7_Schott: SCHOTT Zemax catalog 2017-01-20b (obtained from http://www.schott.com) See also",
+        "urls": [
+          "https://refractiveindex.info/download/data/2017/schott_2017-01-20b.agf",
+          "https://www.schott.com/en-us/products/optical-glass-p1000267/downloads/"
+        ]
+      }
+    ],
+    "limitations": [
+      "Mitsuba 3 dielectric takes a scalar IOR: spectral dispersion is lost in the Mitsuba export."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [0.997721, 0.998193, 0.99697] is not represented",
+      "transmission_depth = 0.01 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "dark_soil",
+    "name": "Black loam soil (Mollisol)",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.05931,
+        0.02401,
+        0.0
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Meerdink et al. 2019, ECOSTRESS spectral library v1.0, Remote Sens. Environ. 230, 111196: soil.mollisol.cryoboroll.none.all.85p4663.jhu.becknic.spectrum.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0229 from the total reflectance.",
+      "source covers 400-900 nm; values held flat outside."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "diamond",
+    "name": "Diamond (C)",
+    "category": "dielectric",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 2.417486,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "attenuationDistance": 0.01,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "Diamond_Peter: F. Peter. Über Brechungsindizes und Absorptionskonstanten des Diamanten zwischen 644 und 226 mμ. Zeitschrift für Physik 15, 358-368 (1923)",
+        "urls": [
+          "https://doi.org/10.1007/BF01330487"
+        ]
+      }
+    ],
+    "limitations": [
+      "source gives no extinction coefficient k: bulk absorption assumed zero (transmission_color = 1).",
+      "Mitsuba 3 dielectric takes a scalar IOR: spectral dispersion is lost in the Mitsuba export."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [1.0, 1.0, 1.0] is not represented",
+      "transmission_depth = 0.01 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "dry_grass",
+    "name": "Dry grass (golden)",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.20512,
+        0.13846,
+        0.06024
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Kokaly et al. 2017, USGS Spectral Library Version 7, Data Series 1035, doi:10.3133/ds1035: splib07a_Grass_Golden_Dry_GDS480_ASDFRa_AREF.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0229 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "espresso",
+    "name": "Espresso coffee",
+    "category": "subsurface",
+    "parameters": {
+      "base_color": [
+        0.00599,
+        0.00429,
+        0.00335
+      ],
+      "ior": 1.33,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Narasimhan et al. 2006, ACM TOG 25(3), Table 1 p. 7: Coffee (espresso) (8ml, x2875 to full strength)",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "sigma_a = sigma_t - sigma_s of printed values rounded to 1e-4 (x23000/V): for weakly absorbing channels the absorption is known only to about +-100 % (e.g. whole milk R 1.5 +- 1.5 /m).",
+      "Henyey-Greenstein g from the dilution fit; real milk/coffee phase functions are not HG.",
+      "specular_roughness 0 (smooth interface): the scattering measurement does not give surface roughness."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [1.0, 0.85552, 0.72354] is not represented",
+      "subsurface_scatter_anisotropy = 0.8943 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "flint_glass_sf11",
+    "name": "Dense flint glass, SCHOTT N-SF11",
+    "category": "dielectric",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.78472,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        0.992258,
+        0.991715,
+        0.950097
+      ],
+      "attenuationDistance": 0.01,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "SF11_Schott: SCHOTT Zemax catalog 2017-01-20b (obtained from http://www.schott.com) See also",
+        "urls": [
+          "https://refractiveindex.info/download/data/2017/schott_2017-01-20b.agf",
+          "https://www.schott.com/en-us/products/optical-glass-p1000267/downloads/"
+        ]
+      }
+    ],
+    "limitations": [
+      "Mitsuba 3 dielectric takes a scalar IOR: spectral dispersion is lost in the Mitsuba export."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [0.992258, 0.991715, 0.950097] is not represented",
+      "transmission_depth = 0.01 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "fused_silica",
+    "name": "Fused silica (SiO2)",
+    "category": "dielectric",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.458464,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "attenuationDistance": 0.01,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "SiO2_Malitson: 1) I. H. Malitson. Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208 (1965) 2) C. Z. Tan. Determination of refractive index of silica glass for infrared wavelengths by IR spectroscop",
+        "urls": [
+          "https://doi.org/10.1364/JOSA.55.001205"
+        ]
+      }
+    ],
+    "limitations": [
+      "source gives no extinction coefficient k: bulk absorption assumed zero (transmission_color = 1).",
+      "Mitsuba 3 dielectric takes a scalar IOR: spectral dispersion is lost in the Mitsuba export."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [1.0, 1.0, 1.0] is not represented",
+      "transmission_depth = 0.01 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "glacier_ice",
+    "name": "Clear glacier ice",
+    "category": "ice_snow",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.30976,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        0.81207,
+        0.95911,
+        1.0
+      ],
+      "attenuationDistance": 1.0,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "Ice_Warren2008: S. G. Warren and R. E. Brandt. Optical constants of ice from the ultraviolet to the microwave: A revised compilation. J. Geophys. Res. 113, D14220 (2008) Optical constants available online at",
+        "urls": [
+          "https://doi.org/10.1029/2007JD009744"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bubble-free ice: glacier ice with bubbles scatters strongly and looks white/blue-white; only absorption is modelled.",
+      "Warren & Brandt 2008 visible k (~1e-9) carries large relative uncertainty (their Fig. 2)."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [0.81207, 0.95911, 1.0] is not represented",
+      "transmission_depth = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "gold",
+    "name": "Gold (Au), polished bulk",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        1.0,
+        0.71376,
+        0.37148
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Au_Johnson: P. B. Johnson and R. W. Christy. Optical constants of the noble metals. Phys. Rev. B 6, 4370-4379 (1972)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.6.4370"
+        ]
+      }
+    ],
+    "limitations": [
+      "F0 out of the linear-sRGB gamut ([1.0355, 0.7138, 0.3715]); base_color clipped to [0,1]. ACEScg F0 = [0.8949, 0.7317, 0.4226].",
+      "best-fit F82 tint [0.9956, 0.9998, 1.0031] outside [0,1]; clipped (OpenPBR specular_color range).",
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.99555, 0.99984, 1.0] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "granite",
+    "name": "Granite",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.23711,
+        0.16696,
+        0.12045
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Meerdink et al. 2019, ECOSTRESS spectral library v1.0, Remote Sens. Environ. 230, 111196: rock.igneous.felsic.solid.all.granite_h2.jhu.becknic.spectrum.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0229 from the total reflectance.",
+      "source covers 400-900 nm; values held flat outside."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "green_leaf",
+    "name": "Green leaf (common reed, LOPEX93)",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.06691,
+        0.08724,
+        0.02596
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Hosgood et al. 1994, LOPEX93, JRC EUR 16095 EN (EcoSIS export): 'Common reed', mean of 5 reflectance spectra",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0229 from the total reflectance.",
+      "source covers 400-900 nm; values held flat outside."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "hair_black",
+    "name": "Black hair",
+    "category": "hair",
+    "parameters": {
+      "base_color": [
+        2e-05,
+        0.0,
+        0.0
+      ],
+      "ior": 1.55,
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "d'Eon et al. 2011, CGF 30(4) 1181-1187, Sec. 6.1 (sigma_e, sigma_p), Sec. 3 (eta)",
+        "urls": []
+      },
+      {
+        "text": "Chiang et al. 2016, CGF 35(2), eqs. 7-9",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Melanin concentrations are presets (pbrt-v3 convention), not measured on a subject.",
+      "OpenPBR has no hair model: the OpenPBR/glTF/Unity/Unreal exports carry a stand-in base_color only; use the Blender Principled Hair export (Chiang model).",
+      "Mitsuba 3 core has no hair BSDF.",
+      "Cuticle tilt 2 deg and roughness 0.3 are defaults, not measured."
+    ],
+    "gltf_limitations": [
+      "base_weight = 1.0 is not represented",
+      "hair block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "hair_blonde",
+    "name": "Blonde hair",
+    "category": "hair",
+    "parameters": {
+      "base_color": [
+        0.11487,
+        0.0597,
+        0.01815
+      ],
+      "ior": 1.55,
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "d'Eon et al. 2011, CGF 30(4) 1181-1187, Sec. 6.1 (sigma_e, sigma_p), Sec. 3 (eta)",
+        "urls": []
+      },
+      {
+        "text": "Chiang et al. 2016, CGF 35(2), eqs. 7-9",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Melanin concentrations are presets (pbrt-v3 convention), not measured on a subject.",
+      "OpenPBR has no hair model: the OpenPBR/glTF/Unity/Unreal exports carry a stand-in base_color only; use the Blender Principled Hair export (Chiang model).",
+      "Mitsuba 3 core has no hair BSDF.",
+      "Cuticle tilt 2 deg and roughness 0.3 are defaults, not measured."
+    ],
+    "gltf_limitations": [
+      "base_weight = 1.0 is not represented",
+      "hair block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "hair_brown",
+    "name": "Brown hair",
+    "category": "hair",
+    "parameters": {
+      "base_color": [
+        0.01204,
+        0.00326,
+        0.00031
+      ],
+      "ior": 1.55,
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "d'Eon et al. 2011, CGF 30(4) 1181-1187, Sec. 6.1 (sigma_e, sigma_p), Sec. 3 (eta)",
+        "urls": []
+      },
+      {
+        "text": "Chiang et al. 2016, CGF 35(2), eqs. 7-9",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Melanin concentrations are presets (pbrt-v3 convention), not measured on a subject.",
+      "OpenPBR has no hair model: the OpenPBR/glTF/Unity/Unreal exports carry a stand-in base_color only; use the Blender Principled Hair export (Chiang model).",
+      "Mitsuba 3 core has no hair BSDF.",
+      "Cuticle tilt 2 deg and roughness 0.3 are defaults, not measured."
+    ],
+    "gltf_limitations": [
+      "base_weight = 1.0 is not represented",
+      "hair block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "iron",
+    "name": "Iron (Fe), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.53037,
+        0.513,
+        0.49406
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Fe_Johnson: P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.9.5056"
+        ]
+      }
+    ],
+    "limitations": [
+      "DATA QUALITY: the source n,k give eps1 = n^2 - k^2 = +0.1 at 550 nm, which is dielectric-like, not metallic; the derived parameters reproduce this source but not a real polished metal.",
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.76933, 0.77227, 0.80485] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "ketchup",
+    "name": "Ketchup",
+    "category": "subsurface",
+    "parameters": {
+      "base_color": [
+        0.15905,
+        0.00588,
+        0.00172
+      ],
+      "ior": 1.3,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Jensen, Marschner, Levoy & Hanrahan 2001, SIGGRAPH, Fig. 5(b) p. 5: Ketchup",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "Jensen 2001 gives reduced coefficients only: modelled as isotropic (g = 0) with sigma_s'.",
+      "specular_roughness 0 (smooth interface): the scattering measurement does not give surface roughness."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [1.0, 0.23173, 0.16284] is not represented",
+      "subsurface_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "limestone",
+    "name": "Limestone",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.19727,
+        0.16925,
+        0.13369
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Kokaly et al. 2017, USGS Spectral Library Version 7, Data Series 1035, doi:10.3133/ds1035: splib07a_Limestone_CU02-11A_ASDFRa_AREF.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0229 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "lumber_wood",
+    "name": "Pine lumber",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.74392,
+        0.46548,
+        0.19462
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Meerdink et al. 2019, ECOSTRESS spectral library v1.0, Remote Sens. Environ. 230, 111196: manmade.generalconstructionmaterial.wood.solid.all.0404uuuwod.jhu.becknic.spectrum.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0230 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "marble",
+    "name": "White marble",
+    "category": "subsurface",
+    "parameters": {
+      "base_color": [
+        0.84267,
+        0.80448,
+        0.76773
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Jensen, Marschner, Levoy & Hanrahan 2001, SIGGRAPH, Fig. 5(b) p. 5: Marble",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "Jensen 2001 gives reduced coefficients only: modelled as isotropic (g = 0) with sigma_s'.",
+      "specular_roughness 0 (smooth interface): the scattering measurement does not give surface roughness."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [1.0, 0.83537, 0.72897] is not represented",
+      "subsurface_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "mercury",
+    "name": "Mercury (Hg), liquid",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.78151,
+        0.77944,
+        0.77738
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Hg_Inagaki: T. Inagaki, E. T. Arakawa, and M. W. Williams. Optical properties of liquid mercury. Phys. Rev. B 23, 5246-5262 (1981)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.23.5246"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.81579, 0.84861, 0.89322] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "nickel",
+    "name": "Nickel (Ni), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.69687,
+        0.64041,
+        0.56297
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Ni_Johnson: P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.9.5056"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.81214, 0.82914, 0.86715] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "ocean_clear",
+    "name": "Clear open ocean (Case 1, Chl 0.05 mg/m3)",
+    "category": "water",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.3334,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        0.70435,
+        0.90779,
+        0.93249
+      ],
+      "attenuationDistance": 1.0,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "Pope & Fry 1997 Appl. Opt. 36, 8710, Table 3 (omlc.org copy)",
+        "urls": []
+      },
+      {
+        "text": "Smith & Baker 1981 Appl. Opt. 20, 177, Table I p. 182",
+        "urls": []
+      },
+      {
+        "text": "Morel & Maritorena 2001 JGR 106(C4) 7163, Table 2 p. 7168, Eqs. 12-14",
+        "urls": []
+      },
+      {
+        "text": "Gordon 1989 Limnol. Oceanogr. 34, 1389 (Kd-IOP relation)",
+        "urls": []
+      },
+      {
+        "text": "Daimon & Masumura 2007 Appl. Opt. 46, 3811 (n, 20 C)",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB coefficients are fitted to the 1 m transmittance colour; one coefficient per channel cannot match spectral attenuation at every depth (see T7 at 10 m). They are effective colour coefficients, not physical ones: e.g. the blue-channel absorption can fall below the lowest measured spectral value.",
+      "Seawater salinity index offset (~+0.006, Quan & Fry 1995) not applied to the boundary IOR.",
+      "Single HG lobe (g from Petzold's average particle phase function, 0.924, weighted with g = 0 molecular scattering) under-represents backscatter by ~7% and misses the forward peak.",
+      "Case-1 non-water absorption is inverted from the MM01 Kd model (an empirical fit to measured Kd), not taken from measured a_ph spectra; it lumps phytoplankton and covarying CDOM."
+    ],
+    "gltf_limitations": [
+      "volume scattering sigma_s [0.036519, 0.044358, 0.056955], g 0.8683 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [0.70435, 0.90779, 0.93249] is not represented",
+      "transmission_depth = 1.0 is not represented",
+      "transmission_scatter = [0.036519, 0.044358, 0.056955] is not represented",
+      "transmission_scatter_anisotropy = 0.8683 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "ocean_coastal",
+    "name": "Productive coastal ocean (Case 1, Chl 2 mg/m3)",
+    "category": "water",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.3334,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        0.38784,
+        0.43794,
+        0.35276
+      ],
+      "attenuationDistance": 1.0,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "Pope & Fry 1997 Appl. Opt. 36, 8710, Table 3 (omlc.org copy)",
+        "urls": []
+      },
+      {
+        "text": "Smith & Baker 1981 Appl. Opt. 20, 177, Table I p. 182",
+        "urls": []
+      },
+      {
+        "text": "Morel & Maritorena 2001 JGR 106(C4) 7163, Table 2 p. 7168, Eqs. 12-14",
+        "urls": []
+      },
+      {
+        "text": "Gordon 1989 Limnol. Oceanogr. 34, 1389 (Kd-IOP relation)",
+        "urls": []
+      },
+      {
+        "text": "Daimon & Masumura 2007 Appl. Opt. 46, 3811 (n, 20 C)",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB coefficients are fitted to the 1 m transmittance colour; one coefficient per channel cannot match spectral attenuation at every depth (see T7 at 10 m). They are effective colour coefficients, not physical ones: e.g. the blue-channel absorption can fall below the lowest measured spectral value.",
+      "Seawater salinity index offset (~+0.006, Quan & Fry 1995) not applied to the boundary IOR.",
+      "Single HG lobe (g from Petzold's average particle phase function, 0.924, weighted with g = 0 molecular scattering) under-represents backscatter by ~7% and misses the forward peak.",
+      "Case-1 non-water absorption is inverted from the MM01 Kd model (an empirical fit to measured Kd), not taken from measured a_ph spectra; it lumps phytoplankton and covarying CDOM."
+    ],
+    "gltf_limitations": [
+      "volume scattering sigma_s [0.603488, 0.717781, 0.885096], g 0.9205 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [0.38784, 0.43794, 0.35276] is not represented",
+      "transmission_depth = 1.0 is not represented",
+      "transmission_scatter = [0.603488, 0.717781, 0.885096] is not represented",
+      "transmission_scatter_anisotropy = 0.9205 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "palladium",
+    "name": "Palladium (Pd), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.73176,
+        0.69647,
+        0.65208
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Pd_Johnson: P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.9.5056"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.82772, 0.84533, 0.87909] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "platinum",
+    "name": "Platinum (Pt), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.76127,
+        0.73029,
+        0.6832
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Pt_Tselin: A. Tselin, M. Pogodaeva, S. Levchenko, A. Kalmykov, K. Garbuzov, A. Smirnov, V. Drachev. Exploring the dielectric function of platinum. Phys. Rev. B 110, 195130 (2024) (Numerical data kindly provided by Andrey Tselin)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.110.195130"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.80388, 0.82043, 0.84611] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "polycarbonate",
+    "name": "Polycarbonate, clear",
+    "category": "dielectric",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.584763,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "attenuationDistance": 0.01,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "PC_Sultanova: N. Sultanova, S. Kasarova, I. Nikolov. Dispersion properties of optical polymers. Acta Physica Polonica A 116, 585-587 (2009) (fit of the experimental data with the Sellmeier dispersion formula: Mikhail Polyanski",
+        "urls": [
+          "http://przyrbwn.icm.edu.pl/APP/ABSTR/116/a116-4-42.html"
+        ]
+      }
+    ],
+    "limitations": [
+      "source gives no extinction coefficient k: bulk absorption assumed zero (transmission_color = 1).",
+      "Mitsuba 3 dielectric takes a scalar IOR: spectral dispersion is lost in the Mitsuba export."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [1.0, 1.0, 1.0] is not represented",
+      "transmission_depth = 0.01 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "potato",
+    "name": "Potato flesh",
+    "category": "subsurface",
+    "parameters": {
+      "base_color": [
+        0.78701,
+        0.64006,
+        0.21096
+      ],
+      "ior": 1.3,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Jensen, Marschner, Levoy & Hanrahan 2001, SIGGRAPH, Fig. 5(b) p. 5: Potato",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "Jensen 2001 gives reduced coefficients only: modelled as isotropic (g = 0) with sigma_s'.",
+      "specular_roughness 0 (smooth interface): the scattering measurement does not give surface roughness."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [0.98183, 0.94499, 1.0] is not represented",
+      "subsurface_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "pure_water",
+    "name": "Pure fresh water, 20 C",
+    "category": "water",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.3334,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        0.733,
+        0.95249,
+        0.9961
+      ],
+      "attenuationDistance": 1.0,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "Pope & Fry 1997 Appl. Opt. 36, 8710, Table 3 (omlc.org copy)",
+        "urls": []
+      },
+      {
+        "text": "Smith & Baker 1981 Appl. Opt. 20, 177, Table I p. 182",
+        "urls": []
+      },
+      {
+        "text": "Morel & Maritorena 2001 JGR 106(C4) 7163, Table 2 p. 7168, Eqs. 12-14",
+        "urls": []
+      },
+      {
+        "text": "Gordon 1989 Limnol. Oceanogr. 34, 1389 (Kd-IOP relation)",
+        "urls": []
+      },
+      {
+        "text": "Daimon & Masumura 2007 Appl. Opt. 46, 3811 (n, 20 C)",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB coefficients are fitted to the 1 m transmittance colour; one coefficient per channel cannot match spectral attenuation at every depth (see T7 at 10 m). They are effective colour coefficients, not physical ones: e.g. the blue-channel absorption can fall below the lowest measured spectral value.",
+      "Seawater salinity index offset (~+0.006, Quan & Fry 1995) not applied to the boundary IOR.",
+      "Single HG lobe (g from Petzold's average particle phase function, 0.924, weighted with g = 0 molecular scattering) under-represents backscatter by ~7% and misses the forward peak."
+    ],
+    "gltf_limitations": [
+      "volume scattering sigma_s [0.000676, 0.001491, 0.003677], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [0.733, 0.95249, 0.9961] is not represented",
+      "transmission_depth = 1.0 is not represented",
+      "transmission_scatter = [0.000676, 0.001491, 0.003677] is not represented",
+      "transmission_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "quartz_sand",
+    "name": "Quartz sand (Ottawa)",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.47478,
+        0.42258,
+        0.35826
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Kokaly et al. 2017, USGS Spectral Library Version 7, Data Series 1035, doi:10.3133/ds1035: splib07a_Quartz_GDS74_Sand_Ottawa_BECKc_AREF.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0229 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "red_brick",
+    "name": "Red brick",
+    "category": "diffuse",
+    "parameters": {
+      "base_color": [
+        0.20628,
+        0.11147,
+        0.07899
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Meerdink et al. 2019, ECOSTRESS spectral library v1.0, Remote Sens. Environ. 230, 111196: manmade.generalconstructionmaterial.brick.solid.all.0097uuubrk.jhu.becknic.spectrum.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0230 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "sapphire",
+    "name": "Sapphire (Al2O3), ordinary ray",
+    "category": "dielectric",
+    "parameters": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ior": 1.768172,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 1.0
+    },
+    "volume": {
+      "attenuationColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "attenuationDistance": 0.01,
+      "thicknessFactor": 2
+    },
+    "sources": [
+      {
+        "text": "Al2O3_Malitson: 1) I. H. Malitson and M. J. Dodge. Refractive index and birefringence of synthetic sapphire. J. Opt. Soc. Am. 62, 1405 (1972) 2) M. J. Dodge. \"Refractive index\" in Handbook of Laser Science and Techno",
+        "urls": [
+          "http://www.opticsinfobase.org/josa/abstract.cfm?uri=josa-62-11-1336"
+        ]
+      }
+    ],
+    "limitations": [
+      "source gives no extinction coefficient k: bulk absorption assumed zero (transmission_color = 1).",
+      "Mitsuba 3 dielectric takes a scalar IOR: spectral dispersion is lost in the Mitsuba export."
+    ],
+    "gltf_limitations": [
+      "dispersion scale 1.0 treated as enabled; dispersion = 20/V",
+      "volume scattering sigma_s [0.0, 0.0, 0.0], g 0.0 omitted; constant sphere thickness 2 m",
+      "base_weight = 1.0 is not represented",
+      "transmission_color = [1.0, 1.0, 1.0] is not represented",
+      "transmission_depth = 0.01 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "silver",
+    "name": "Silver (Ag), polished bulk",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.98837,
+        0.983,
+        0.9785
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Ag_Johnson: P. B. Johnson and R. W. Christy. Optical constants of the noble metals. Phys. Rev. B 6, 4370-4379 (1972)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.6.4370"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.99194, 0.99277, 0.99787] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "skim_milk",
+    "name": "Skim milk",
+    "category": "subsurface",
+    "parameters": {
+      "base_color": [
+        0.83387,
+        0.83199,
+        0.70816
+      ],
+      "ior": 1.3,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Jensen, Marschner, Levoy & Hanrahan 2001, SIGGRAPH, Fig. 5(b) p. 5: Skimmilk",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "Jensen 2001 gives reduced coefficients only: modelled as isotropic (g = 0) with sigma_s'.",
+      "specular_roughness 0 (smooth interface): the scattering measurement does not give surface roughness."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [1.0, 0.57374, 0.36642] is not represented",
+      "subsurface_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "skin_darker",
+    "name": "Human skin, darker (Jensen skin1)",
+    "category": "skin",
+    "parameters": {
+      "base_color": [
+        0.45797,
+        0.22703,
+        0.1245
+      ],
+      "ior": 1.3,
+      "roughness": 0.52,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Jensen, Marschner, Levoy & Hanrahan 2001, SIGGRAPH, Fig. 5(b) p. 5: Skin1",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "Jensen 2001 gives reduced coefficients only: modelled as isotropic (g = 0) with sigma_s'.",
+      "specular_roughness from Weyrich et al. 2006 Fig. 15 (Beckmann m ~ 0.27 -> GGX alpha ~ m); approximate mapping."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [1.0, 0.73524, 0.51812] is not represented",
+      "subsurface_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "skin_light",
+    "name": "Human skin, lighter (Jensen skin2)",
+    "category": "skin",
+    "parameters": {
+      "base_color": [
+        0.64988,
+        0.45473,
+        0.35569
+      ],
+      "ior": 1.3,
+      "roughness": 0.52,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Jensen, Marschner, Levoy & Hanrahan 2001, SIGGRAPH, Fig. 5(b) p. 5: Skin2",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "Jensen 2001 gives reduced coefficients only: modelled as isotropic (g = 0) with sigma_s'.",
+      "specular_roughness from Weyrich et al. 2006 Fig. 15 (Beckmann m ~ 0.27 -> GGX alpha ~ m); approximate mapping."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [1.0, 0.66446, 0.57003] is not represented",
+      "subsurface_scatter_anisotropy = 0.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "titanium",
+    "name": "Titanium (Ti), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.61707,
+        0.5793,
+        0.54285
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Ti_Johnson: P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.9.5056"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.76959, 0.79034, 0.82001] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": true
+  },
+  {
+    "id": "tungsten",
+    "name": "Tungsten (W), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.51577,
+        0.4963,
+        0.46729
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "W_Weaver: J. H. Weaver, C. G. Olson, D. W. Lynch. Optical properties of crystalline tungsten. Phys. Rev. B 12, 1293-1297 (1975) (Data points extracted from a figure)",
+        "urls": [
+          "https://doi.org/10.1103/PhysRevB.12.1293"
+        ]
+      }
+    ],
+    "limitations": [
+      "DATA QUALITY: the source n,k give eps1 = n^2 - k^2 = +4.9 at 550 nm, which is dielectric-like, not metallic; the derived parameters reproduce this source but not a real polished metal.",
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.72621, 0.73684, 0.75168] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "wet_snow",
+    "name": "Melting (wet) snow, USGS mSnw01a",
+    "category": "ice_snow",
+    "parameters": {
+      "base_color": [
+        0.82269,
+        0.82854,
+        0.82879
+      ],
+      "ior": 1.5,
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Kokaly et al. 2017, USGS Spectral Library Version 7, Data Series 1035, doi:10.3133/ds1035: splib07a_Melting_snow_mSnw01a_ASDFRa_AREF.txt",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "Specular roughness 0.8 and IOR 1.5 are defaults: hemispherical/biconical reflectance libraries do not measure the BRDF shape.",
+      "base_color is the diffuse part after removing a specular albedo E = 0.0229 from the total reflectance."
+    ],
+    "gltf_limitations": [
+      "base_diffuse_roughness = 0.0 is not represented",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "whole_milk",
+    "name": "Whole milk",
+    "category": "subsurface",
+    "parameters": {
+      "base_color": [
+        0.92819,
+        0.88595,
+        0.78824
+      ],
+      "ior": 1.33,
+      "roughness": 0.0,
+      "metalness": 0.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Narasimhan et al. 2006, ACM TOG 25(3), Table 1 p. 7: Milk (regular) (15ml, x1533 to full strength)",
+        "urls": []
+      }
+    ],
+    "limitations": [
+      "RGB-only measurement (camera channels, wavelengths not stated): no spectral data; the Mitsuba spectral export upsamples RGB coefficients.",
+      "OpenPBR derives the interior coefficients from (subsurface_color, radius) with a renderer-specific albedo inversion; see the T8 round-trip test for how far that lands from the data.",
+      "subsurface_color is the observed albedo with the real boundary; an OpenPBR renderer inverts it with the index-matched van de Hulst map, so the medium it rebuilds (sigma_a especially) differs from the measured one (see T8 renderer rows). The measured coefficients are in the volume block / Mitsuba export.",
+      "sigma_a = sigma_t - sigma_s of printed values rounded to 1e-4 (x23000/V): for weakly absorbing channels the absorption is known only to about +-100 % (e.g. whole milk R 1.5 +- 1.5 /m).",
+      "Henyey-Greenstein g from the dilution fit; real milk/coffee phase functions are not HG.",
+      "specular_roughness 0 (smooth interface): the scattering measurement does not give surface roughness."
+    ],
+    "gltf_limitations": [
+      "glTF has no subsurface scattering; opaque subsurface_color surface used; measured volume and subsurface radius are not represented",
+      "base_weight = 1.0 is not represented",
+      "subsurface_radius_scale = [1.0, 0.89305, 0.81318] is not represented",
+      "subsurface_scatter_anisotropy = 0.715 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  },
+  {
+    "id": "zinc",
+    "name": "Zinc (Zn), polished",
+    "category": "metal",
+    "parameters": {
+      "base_color": [
+        0.74458,
+        0.76667,
+        0.76725
+      ],
+      "ior": 1.5,
+      "roughness": 0.0,
+      "metalness": 1.0,
+      "transmission": 0
+    },
+    "volume": null,
+    "sources": [
+      {
+        "text": "Zn_Querry: M. R. Querry. Optical constants of minerals and other materials from the millimeter to the ultraviolet, Contractor Report CRDEC-CR-88009 (1987)",
+        "urls": [
+          "https://apps.dtic.mil/sti/citations/ADA192210"
+        ]
+      }
+    ],
+    "limitations": [
+      "DATA QUALITY: the source n,k give eps1 = n^2 - k^2 = +171.7 at 550 nm, which is dielectric-like, not metallic; the derived parameters reproduce this source but not a real polished metal.",
+      "Bulk optical constants describe a clean, smooth, oxide-free surface; specular_roughness 0 is the polished limit, not a measured roughness."
+    ],
+    "gltf_limitations": [
+      "glTF metallic workflow has no edge tint: specular_color [0.61538, 0.6293, 0.64151] dropped",
+      "base_weight = 1.0 is not represented",
+      "spectral block is reduced to RGB surface parameters"
+    ],
+    "all_checks_pass": false
+  }
+]
